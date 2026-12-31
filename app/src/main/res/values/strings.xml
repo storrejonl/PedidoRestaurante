@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pedido Restaurante</string>
+    <string name="restaurant_title">Restaurante</string>
+    <string name="mesa">Cocina chilena · Mesa 1</string>
+    <string name="pastel">Pastel de Choclo</string>
+    <string name="cazuela">Cazuela</string>
+    <string name="precio_unitario">%1$s por plato</string>
+    <string name="cantidad">Cantidad</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="cero">0</string>
+    <string name="cero_pesos">$0</string>
+    <string name="precio_pastel_preview">$12.000 por plato</string>
+    <string name="precio_cazuela_preview">$10.000 por plato</string>
+    <string name="comida">Comida</string>
+    <string name="propina" formatted="false">Propina (10%)</string>
+    <string name="total">TOTAL</string>
+    <string name="foto_pastel">Pastel de Choclo en paila</string>
+    <string name="foto_cazuela">Cazuela chilena</string>
+    <string name="logo_restaurante">Logo del restaurante</string>
+</resources>

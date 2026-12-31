@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#FFF9F0</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="texto">#292B26</color>
+    <color name="texto_secundario">#62655C</color>
+    <color name="verde">#375A42</color>
+    <color name="borde">#E4DED1</color>
+    <color name="pie">#F0F3EB</color>
+</resources>

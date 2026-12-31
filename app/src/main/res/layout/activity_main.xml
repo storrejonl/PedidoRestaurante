@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo"
+    tools:context=".MainActivity">
+
+    <ScrollView
+        android:id="@+id/contenedorDesplazable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:focusableInTouchMode="true">
+
+            <ImageView
+                android:id="@+id/logoRestaurante"
+                android:layout_width="62dp"
+                android:layout_height="62dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/logo_restaurante"
+                android:src="@drawable/ic_restaurante"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tituloRestaurante"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/restaurant_title"
+                android:textColor="@color/texto"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/logoRestaurante" />
+
+            <TextView
+                android:id="@+id/txtMesa"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/mesa"
+                android:textColor="@color/texto_secundario"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tituloRestaurante" />
+
+            <!-- Plato: Pastel de Choclo. Sus vistas se organizan con restricciones. -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/filaPastel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/fondo_plato"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtMesa">
+
+                <ImageView
+                    android:id="@+id/imagenPastel"
+                    android:layout_width="104dp"
+                    android:layout_height="112dp"
+                    android:background="@drawable/fondo_plato"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/foto_pastel"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/foto_pastel"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/nombrePastel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/pastel"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/imagenPastel"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/precioPastel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/nombrePastel"
+                    app:layout_constraintTop_toBottomOf="@id/nombrePastel"
+                    tools:text="@string/precio_pastel_preview" />
+
+                <TextView
+                    android:id="@+id/labelCantidadPastel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/cantidadPastel"
+                    android:text="@string/cantidad"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="@id/nombrePastel"
+                    app:layout_constraintBaseline_toBaselineOf="@id/cantidadPastel" />
+
+                <EditText
+                    android:id="@+id/cantidadPastel"
+                    android:layout_width="62dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:text="@string/cero"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    app:layout_constraintStart_toEndOf="@id/labelCantidadPastel"
+                    app:layout_constraintTop_toBottomOf="@id/precioPastel" />
+
+                <TextView
+                    android:id="@+id/labelSubtotalPastel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/subtotal"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp"
+                    app:layout_constraintStart_toStartOf="@id/nombrePastel"
+                    app:layout_constraintTop_toBottomOf="@id/cantidadPastel" />
+
+                <TextView
+                    android:id="@+id/subtotalPastel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:gravity="end"
+                    android:text="@string/cero_pesos"
+                    android:textColor="@color/verde"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBaseline_toBaselineOf="@id/labelSubtotalPastel"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/labelSubtotalPastel" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Plato: Cazuela. Sus vistas se organizan con restricciones. -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/filaCazuela"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/fondo_plato"
+                android:padding="12dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/filaPastel">
+
+                <ImageView
+                    android:id="@+id/imagenCazuela"
+                    android:layout_width="104dp"
+                    android:layout_height="112dp"
+                    android:background="@drawable/fondo_plato"
+                    android:clipToOutline="true"
+                    android:contentDescription="@string/foto_cazuela"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/foto_cazuela"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/nombreCazuela"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="@string/cazuela"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/imagenCazuela"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/precioCazuela"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/nombreCazuela"
+                    app:layout_constraintTop_toBottomOf="@id/nombreCazuela"
+                    tools:text="@string/precio_cazuela_preview" />
+
+                <TextView
+                    android:id="@+id/labelCantidadCazuela"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:labelFor="@id/cantidadCazuela"
+                    android:text="@string/cantidad"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="@id/nombreCazuela"
+                    app:layout_constraintBaseline_toBaselineOf="@id/cantidadCazuela" />
+
+                <EditText
+                    android:id="@+id/cantidadCazuela"
+                    android:layout_width="62dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:selectAllOnFocus="true"
+                    android:singleLine="true"
+                    android:text="@string/cero"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    app:layout_constraintStart_toEndOf="@id/labelCantidadCazuela"
+                    app:layout_constraintTop_toBottomOf="@id/precioCazuela" />
+
+                <TextView
+                    android:id="@+id/labelSubtotalCazuela"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/subtotal"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp"
+                    app:layout_constraintStart_toStartOf="@id/nombreCazuela"
+                    app:layout_constraintTop_toBottomOf="@id/cantidadCazuela" />
+
+                <TextView
+                    android:id="@+id/subtotalCazuela"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:gravity="end"
+                    android:text="@string/cero_pesos"
+                    android:textColor="@color/verde"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBaseline_toBaselineOf="@id/labelSubtotalCazuela"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/labelSubtotalCazuela" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Resumen de la cuenta; se mantiene al final del contenido. -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/panelTotales"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="4dp"
+                android:background="@drawable/fondo_totales"
+                android:padding="16dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/filaCazuela"
+                app:layout_constraintVertical_bias="1.0">
+
+                <TextView
+                    android:id="@+id/labelComida"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/comida"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    app:layout_constraintEnd_toStartOf="@id/totalComida"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/totalComida"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cero_pesos"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    app:layout_constraintBaseline_toBaselineOf="@id/labelComida"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <Switch
+                    android:id="@+id/switchPropina"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="16dp"
+                    android:checked="false"
+                    android:minHeight="48dp"
+                    android:switchPadding="8dp"
+                    android:text="@string/propina"
+                    android:textColor="@color/texto"
+                    android:textSize="16sp"
+                    app:layout_constraintEnd_toStartOf="@id/montoPropina"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/labelComida" />
+
+                <TextView
+                    android:id="@+id/montoPropina"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cero_pesos"
+                    android:textColor="@color/texto"
+                    android:textSize="17sp"
+                    app:layout_constraintBottom_toBottomOf="@id/switchPropina"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/switchPropina" />
+
+                <View
+                    android:id="@+id/separador"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@color/borde"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/switchPropina" />
+
+                <TextView
+                    android:id="@+id/labelTotal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/total"
+                    android:textColor="@color/verde"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toStartOf="@id/totalFinal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/separador" />
+
+                <TextView
+                    android:id="@+id/totalFinal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cero_pesos"
+                    android:textColor="@color/verde"
+                    android:textSize="23sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBaseline_toBaselineOf="@id/labelTotal"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
